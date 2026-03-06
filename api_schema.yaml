@@ -1,0 +1,1491 @@
+openapi: 3.0.3
+info:
+  title: Fundament API
+  version: 1.0.0
+  description: API для управления фундаментами и грунтами
+paths:
+  /api/foundation-soils/:
+    get:
+      operationId: foundation_soils_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - foundation-soils
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+    post:
+      operationId: foundation_soils_create
+      tags:
+      - foundation-soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+  /api/foundation-soils/{foundation_id}/{soil_id}/:
+    put:
+      operationId: foundation_soils_update
+      parameters:
+      - in: path
+        name: foundation_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: soil_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - foundation-soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+    delete:
+      operationId: foundation_soils_destroy
+      parameters:
+      - in: path
+        name: foundation_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: soil_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - foundation-soils
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/foundation-soils/{id}/:
+    get:
+      operationId: foundation_soils_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Грунт в фундаменте.
+        required: true
+      tags:
+      - foundation-soils
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+    put:
+      operationId: foundation_soils_update_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Грунт в фундаменте.
+        required: true
+      tags:
+      - foundation-soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FoundationSoil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+    patch:
+      operationId: foundation_soils_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Грунт в фундаменте.
+        required: true
+      tags:
+      - foundation-soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationSoil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationSoil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationSoil'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationSoil'
+          description: ''
+    delete:
+      operationId: foundation_soils_destroy_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Грунт в фундаменте.
+        required: true
+      tags:
+      - foundation-soils
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/foundations/:
+    get:
+      operationId: foundations_list
+      description: Возвращает список заявок. Гости получают 401/403. Создатели видят
+        только свои заявки. Модераторы видят все заявки.
+      summary: Получить список заявок
+      parameters:
+      - in: query
+        name: formed_at_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: formed_at_to
+        schema:
+          type: string
+          format: date-time
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          title: Статус
+          enum:
+          - завершён
+          - отклонён
+          - сформирован
+          - удалён
+          - черновик
+        description: |-
+          * `черновик` - Черновик
+          * `удалён` - Удалён
+          * `сформирован` - Сформирован
+          * `завершён` - Завершён
+          * `отклонён` - Отклонён
+      tags:
+      - foundations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Foundation'
+          description: ''
+    post:
+      operationId: foundations_create
+      tags:
+      - foundations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Foundation'
+          description: ''
+  /api/foundations/{id}/:
+    get:
+      operationId: foundations_retrieve
+      description: Возвращает детальную информацию о заявке. Создатель видит только
+        свои заявки, модератор - все.
+      summary: Получить детали заявки
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationDetail'
+          description: ''
+    put:
+      operationId: foundations_update
+      description: Обновляет заявку. Доступно только создателю для черновиков.
+      summary: Обновить заявку
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FoundationUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FoundationUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FoundationUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationDetail'
+          description: ''
+    patch:
+      operationId: foundations_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFoundationUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationUpdate'
+          description: ''
+    delete:
+      operationId: foundations_destroy
+      description: Логически удаляет черновик. Доступно только создателю.
+      summary: Удалить заявку
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          content:
+            application/json:
+              schema:
+                description: Заявка успешно удалена
+          description: ''
+  /api/foundations/{id}/complete/:
+    put:
+      operationId: foundations_complete_update
+      description: Завершает или отклоняет сформированную заявку. Доступно только
+        модератору. Создатель получает 403.
+      summary: Завершить или отклонить заявку
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              example:
+                action: complete
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationDetail'
+          description: ''
+  /api/foundations/{id}/form/:
+    put:
+      operationId: foundations_form_update
+      description: Переводит черновик в статус "сформирован". Доступно только создателю.
+      summary: Сформировать заявку
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Фундамент.
+        required: true
+      tags:
+      - foundations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Foundation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FoundationDetail'
+          description: ''
+  /api/foundations/cart-icon/:
+    get:
+      operationId: foundations_cart_icon_retrieve
+      description: Возвращает информацию о черновике текущего пользователя
+      summary: Получить иконку корзины
+      tags:
+      - foundations
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartIcon'
+          description: ''
+  /api/soils/:
+    get:
+      operationId: soils_list
+      parameters:
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: resistance
+        schema:
+          type: integer
+      - in: query
+        name: resistance_max
+        schema:
+          type: integer
+      - in: query
+        name: resistance_min
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - soils
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Soil'
+          description: ''
+    post:
+      operationId: soils_create
+      tags:
+      - soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Soil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Soil'
+          description: ''
+  /api/soils/{id}/:
+    get:
+      operationId: soils_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Soil'
+          description: ''
+    put:
+      operationId: soils_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Soil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Soil'
+          description: ''
+    patch:
+      operationId: soils_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSoil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSoil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSoil'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Soil'
+          description: ''
+    delete:
+      operationId: soils_destroy
+      description: Логически удаляет грунт
+      summary: Удалить грунт
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          content:
+            application/json:
+              schema:
+                description: Грунт успешно удалён
+          description: ''
+  /api/soils/{id}/add-to-foundation/:
+    post:
+      operationId: soils_add_to_foundation_create
+      description: Добавляет грунт в черновик заявки текущего пользователя. Если черновика
+        нет, создаёт новый.
+      summary: Добавить грунт в фундамент
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Soil'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Soil'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                description: Грунт успешно добавлен
+          description: ''
+  /api/soils/{id}/image/:
+    post:
+      operationId: soils_image_create
+      description: Загружает изображение для грунта в MinIO
+      summary: Загрузить изображение грунта
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Тип грунта.
+        required: true
+      tags:
+      - soils
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SoilImage'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SoilImage'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SoilImage'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                description: Изображение успешно загружено
+          description: ''
+  /api/users/:
+    get:
+      operationId: users_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserProfile'
+          description: ''
+    post:
+      operationId: users_create
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/users/{id}/:
+    get:
+      operationId: users_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    put:
+      operationId: users_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfile'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    delete:
+      operationId: users_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/users/login/:
+    post:
+      operationId: users_login_create
+      description: Аутентифицирует пользователя и создаёт сессию
+      summary: Вход в систему
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              example:
+                username: user
+                password: password123
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                description: Вход выполнен успешно
+          description: ''
+  /api/users/logout/:
+    post:
+      operationId: users_logout_create
+      description: Завершает сессию пользователя
+      summary: Выход из системы
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                description: Выход выполнен успешно
+          description: ''
+  /api/users/profile/:
+    get:
+      operationId: users_profile_retrieve
+      description: Возвращает профиль текущего авторизованного пользователя
+      summary: Получить профиль
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    put:
+      operationId: users_profile_update
+      description: Возвращает профиль текущего авторизованного пользователя
+      summary: Получить профиль
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/users/register/:
+    post:
+      operationId: users_register_create
+      description: Регистрирует нового пользователя в системе
+      summary: Регистрация пользователя
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                description: Пользователь успешно зарегистрирован
+          description: ''
+components:
+  schemas:
+    CartIcon:
+      type: object
+      properties:
+        foundation_id:
+          type: integer
+        items_count:
+          type: integer
+      required:
+      - foundation_id
+      - items_count
+    Foundation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          default: черновик
+          title: Статус
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        created_at_display:
+          type: string
+          readOnly: true
+        creator:
+          type: integer
+          readOnly: true
+          title: Создатель
+        creator_username:
+          type: string
+          readOnly: true
+        formed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Дата формирования
+        formed_at_display:
+          type: string
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Дата завершения
+        completed_at_display:
+          type: string
+          readOnly: true
+        moderator:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Модератор
+        moderator_username:
+          type: string
+          readOnly: true
+          nullable: true
+        required_load:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          title: Требуемая нагрузка (кН)
+        total_depth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Суммарная глубина
+        piles_count:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Количество свай
+      required:
+      - completed_at
+      - completed_at_display
+      - created_at
+      - created_at_display
+      - creator
+      - creator_username
+      - formed_at
+      - formed_at_display
+      - id
+      - moderator
+      - moderator_username
+      - piles_count
+      - status
+      - total_depth
+    FoundationDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          default: черновик
+          title: Статус
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        created_at_display:
+          type: string
+          readOnly: true
+        creator:
+          type: integer
+          readOnly: true
+          title: Создатель
+        creator_username:
+          type: string
+          readOnly: true
+        formed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Дата формирования
+        formed_at_display:
+          type: string
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Дата завершения
+        completed_at_display:
+          type: string
+          readOnly: true
+        moderator:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Модератор
+        moderator_username:
+          type: string
+          readOnly: true
+          nullable: true
+        required_load:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          title: Требуемая нагрузка (кН)
+        total_depth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Суммарная глубина
+        piles_count:
+          type: integer
+          readOnly: true
+          nullable: true
+          title: Количество свай
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/FoundationSoil'
+          readOnly: true
+      required:
+      - completed_at
+      - completed_at_display
+      - created_at
+      - created_at_display
+      - creator
+      - creator_username
+      - formed_at
+      - formed_at_display
+      - id
+      - moderator
+      - moderator_username
+      - piles_count
+      - services
+      - status
+      - total_depth
+    FoundationSoil:
+      type: object
+      properties:
+        foundation:
+          type: integer
+          writeOnly: true
+          title: Фундамент
+        soil:
+          type: integer
+          writeOnly: true
+          title: Тип грунта
+        soil_name:
+          type: string
+          readOnly: true
+        soil_resistance:
+          type: integer
+          readOnly: true
+        soil_resistance_display:
+          type: string
+          readOnly: true
+        soil_image_url:
+          type: string
+          readOnly: true
+        depth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Глубина вхождения сваи
+      required:
+      - depth
+      - foundation
+      - soil
+      - soil_image_url
+      - soil_name
+      - soil_resistance
+      - soil_resistance_display
+    FoundationUpdate:
+      type: object
+      properties:
+        required_load:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          title: Требуемая нагрузка (кН)
+    PatchedFoundationSoil:
+      type: object
+      properties:
+        foundation:
+          type: integer
+          writeOnly: true
+          title: Фундамент
+        soil:
+          type: integer
+          writeOnly: true
+          title: Тип грунта
+        soil_name:
+          type: string
+          readOnly: true
+        soil_resistance:
+          type: integer
+          readOnly: true
+        soil_resistance_display:
+          type: string
+          readOnly: true
+        soil_image_url:
+          type: string
+          readOnly: true
+        depth:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          title: Глубина вхождения сваи
+    PatchedFoundationUpdate:
+      type: object
+      properties:
+        required_load:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          title: Требуемая нагрузка (кН)
+    PatchedSoil:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Наименование
+          maxLength: 200
+        description:
+          type: string
+          title: Описание
+        resistance:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          title: Расчётное сопротивление (кПа)
+        resistance_display:
+          type: string
+          readOnly: true
+        category:
+          type: string
+          title: Категория плотности
+          maxLength: 100
+        image_key:
+          type: string
+          nullable: true
+          title: Ключ изображения
+          maxLength: 255
+        image_url:
+          type: string
+          readOnly: true
+        is_deleted:
+          type: boolean
+          title: Удалён
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+    PatchedUserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+    Soil:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Наименование
+          maxLength: 200
+        description:
+          type: string
+          title: Описание
+        resistance:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          title: Расчётное сопротивление (кПа)
+        resistance_display:
+          type: string
+          readOnly: true
+        category:
+          type: string
+          title: Категория плотности
+          maxLength: 100
+        image_key:
+          type: string
+          nullable: true
+          title: Ключ изображения
+          maxLength: 255
+        image_url:
+          type: string
+          readOnly: true
+        is_deleted:
+          type: boolean
+          title: Удалён
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+      required:
+      - created_at
+      - id
+      - image_url
+      - name
+      - resistance
+      - resistance_display
+    SoilImage:
+      type: object
+      properties:
+        image:
+          type: string
+          format: uri
+      required:
+      - image
+    StatusEnum:
+      enum:
+      - черновик
+      - удалён
+      - сформирован
+      - завершён
+      - отклонён
+      type: string
+      description: |-
+        * `черновик` - Черновик
+        * `удалён` - Удалён
+        * `сформирован` - Сформирован
+        * `завершён` - Завершён
+        * `отклонён` - Отклонён
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - date_joined
+      - id
+      - username
+    UserRegistration:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        password_confirm:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - password
+      - password_confirm
+      - username
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
